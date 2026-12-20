@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Finales de Óptica</title>
+<meta name="claude:search" content="App de estudio para escuchar y repasar los apuntes de tres asignaturas de óptica: Contactología I, Óptica Oftálmica I y Óptica Visual I. Lee en voz alta los apuntes marcando la línea que suena, con test, preguntas cortas y tarjetas de repaso espaciado. Pensada para el móvil, como un lector de apuntes tipo audiolibro con flashcards.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0d141f);--card:light-dark(#fff,#162232);--ink:light-dark(#142030,#e8eef6);--mute:light-dark(#5b6878,#9fb1c4);--line:light-dark(#dbe3ee,#26384c);--tc:#0f766e;--hl:rgba(250,204,21,.38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;cursor:pointer}
+.app{max-width:760px;margin:0 auto;min-height:100dvh;padding:max(6px,env(safe-area-inset-top)) 10px 190px}
+header{display:flex;align-items:center;gap:8px;padding:4px 0 6px}
+header h1{margin:0;font-size:19px;font-weight:800;flex:1;white-space:nowrap}
+header h1 span{color:var(--tc)}
+.ic{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:40px;height:40px;padding:0 10px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 7px}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--c,var(--tc));background:var(--card);border-radius:20px;padding:6px 12px;min-height:38px;font-size:14px;font-weight:650;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--c,var(--tc));color:#fff}
+.chip small{font-weight:500;opacity:.8}
+.modes{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:2px 0 8px}
+.modes button{flex:1;border:0;background:none;border-radius:9px;padding:7px 4px;font-size:14px;font-weight:650;color:var(--mute)}
+.modes button[aria-pressed=true]{background:var(--tc);color:#fff}
+.secnav{position:sticky;top:0;z-index:5;display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:6px 0;border-bottom:1px solid var(--line)}
+.secnav button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:5px 10px;font-size:13px;font-weight:650}
+h2.tt{font-size:20px;margin:12px 0 2px;color:var(--tc)}
+h3.sec{font-size:17px;margin:18px 0 8px;display:flex;align-items:center;gap:8px;color:var(--tc);scroll-margin-top:52px}
+h3.sec .pl{border:0;background:var(--tc);color:#fff;border-radius:50%;width:32px;height:32px;font-size:13px}
+.lh{color:var(--mute);font-size:13.5px;margin:4px 0 10px}
+.pg{position:relative;margin:0 0 10px;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.pg img{display:block;width:100%;height:auto}
+.pg .hl{position:absolute;background:var(--hl);border-radius:4px;outline:2px solid rgba(234,179,8,.85);pointer-events:none;transition:all .15s}
+.cd{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--tc);border-radius:12px;padding:10px 12px;margin:0 0 10px;scroll-margin-top:60px}
+.cd.on{outline:3px solid #eab308}
+.cd .q{font-weight:750;margin:0 0 6px}
+.cd .q b{color:var(--tc)}
+.cd ol{margin:0;padding-left:20px}
+.cd li{margin:2px 0}
+.cd li.sub{list-style:circle;margin-left:16px}
+.cd .w{margin:6px 0 0;color:#7c3aed}.cd .r{margin:6px 0 0;color:#c2410c}.cd .k{margin:6px 0 0;color:#0369a1;font-size:14px}
+.cd .lab{font-weight:800}
+.crop{margin-top:8px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;position:relative}
+.crop img{display:block;width:100%}
+details.src summary{color:var(--mute);font-size:13px;margin-top:6px;cursor:pointer}
+/* tarjetas */
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:50vh;display:flex;flex-direction:column}
+.fc .meta{color:var(--mute);font-size:13px;margin-bottom:8px}
+.fc .q{font-size:clamp(19px,5vw,23px);font-weight:750;margin:0 0 12px}
+.fc .ans{display:none}.fc.show .ans{display:block}
+.fbtn{display:flex;gap:8px;margin-top:auto;padding-top:14px}
+.fbtn button{flex:1;border:0;border-radius:14px;padding:14px 6px;font-weight:800;color:#fff}
+.b0{background:#dc2626}.b1{background:#d97706}.b2{background:#16a34a}.bs{background:var(--tc)}
+.stats{display:flex;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin:4px 0 10px}
+.stats b{color:var(--ink)}
+/* reproductor */
+.player[hidden]{display:none}.player{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:8px 10px max(8px,env(safe-area-inset-bottom))}
+.pin{max-width:760px;margin:0 auto}
+.now{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+.now b{color:var(--ink)}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl .big{width:52px;height:52px;border-radius:50%;border:0;background:var(--tc);color:#fff;font-size:22px}
+.ctl .sm{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:16px}
+.ctl select{border:1px solid var(--line);background:var(--bg);border-radius:10px;height:40px;padding:0 6px;font-size:14px}
+.tm{margin-left:auto;text-align:right;font-size:12.5px;color:var(--mute);line-height:1.25}
+.tm b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
+.inc{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-top:7px;align-items:center;font-size:13px}
+.inc span{color:var(--mute);flex:none}
+.inc label{flex:none;border:1px solid var(--line);border-radius:14px;padding:3px 9px;background:var(--bg)}
+.inc label.on{background:var(--tc);color:#fff;border-color:var(--tc)}
+.inc input{display:none}
+.menu{position:fixed;inset:0;z-index:40;background:rgba(5,12,22,.6);display:flex;align-items:flex-end;justify-content:center}
+.menu[hidden]{display:none}
+.mb{background:var(--card);border-radius:18px 18px 0 0;padding:16px;max-width:760px;width:100%;max-height:85vh;overflow:auto}
+.mb h3{margin:0 0 10px}
+.mb label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mb select{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px}
+.mb .x{width:100%;margin-top:12px;border:0;background:var(--tc);color:#fff;border-radius:12px;padding:12px;font-weight:800}
+.mb .warn{background:#b91c1c}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>Finales · <span id="hs">Todas</span></h1><button class="ic" id="bmenu" aria-label="Ajustes">☰</button></header>
+<div class="row" id="subs" role="group" aria-label="Asignatura"></div>
+<div class="modes" id="modes" role="group" aria-label="Modo">
+ <button data-m="est" aria-pressed="true">📖 Estudiar y escuchar</button><button data-m="tar" aria-pressed="false">🃏 Tarjetas</button>
+</div>
+<div class="row" id="temas" role="group" aria-label="Tema"></div>
+<main id="main"></main>
+</div>
+
+<div class="player" id="player"><div class="pin">
+ <div class="now" id="now">Pulsa ▶ para escuchar.</div>
+ <div class="ctl">
+  <button class="sm" id="bprev" aria-label="Retroceder">⏮</button>
+  <button class="big" id="bplay" aria-label="Escuchar">▶</button>
+  <button class="sm" id="bnext" aria-label="Avanzar">⏭</button>
+  <select id="scope" aria-label="Qué escuchar seguido"><option value="t">Este tema</option><option value="s">Todo seguido</option></select>
+  <div class="tm"><div>Queda <b id="tleft">–</b></div><div id="tend"></div></div>
+ </div>
+ <div class="inc" id="inc"><span>Escuchar:</span></div>
+</div></div>
+
+<div class="menu" id="menu" hidden><div class="mb">
+ <h3>Ajustes</h3>
+ <label>Velocidad de la voz <select id="rate"></select></label>
+ <label>Pausa para pensar (test y preguntas) <select id="think"><option value="0">Sin pausa</option><option value="3">3 s</option><option value="6">6 s</option><option value="10">10 s</option><option value="15">15 s</option></select></label>
+ <label>Voz <select id="voice"></select></label>
+ <label>Tema de color <select id="theme"><option value="">Automático</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+ <button class="x warn" id="breset">Borrar progreso de tarjetas</button>
+ <button class="x" id="bclose">Cerrar</button>
+ <p class="lh">Progreso guardado en este dispositivo. Mantén la app abierta y la pantalla encendida mientras escuchas: en Android la voz se corta si se bloquea el móvil.</p>
+</div></div>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const LS={g(k,d){try{const v=localStorage.getItem("fin_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},s(k,v){try{localStorage.setItem("fin_"+k,JSON.stringify(v))}catch(e){}}};
+const CODES=["CL","OO","OV"];
+const IM={},CHW={};window.IMGS_LOAD=o=>Object.assign(IM,o);
+function chunk(name){if(!CHW[name])CHW[name]=new Promise(r=>{const sc=document.createElement("script");sc.src="i/"+name+".js";sc.onload=r;sc.onerror=r;document.head.append(sc)});return CHW[name]}
+function imgSrc(p){return IM[p]?Promise.resolve(IM[p]):chunk(DATA._chunk[p]).then(()=>IM[p]||p)}
+const SECS=[["res","Resumen"],["ap","Apuntes"],["ej","Ejercicios"],["test","Test"],["short","Preguntas cortas"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let SUB=LS.g("sub","ALL"), MODE="est", TEMA=LS.g("tema",{}), INC=Object.assign({res:true,ap:true,ej:true,test:true,short:true},LS.g("inc",{}));
+let RATE=LS.g("rate",1.1), THINK=LS.g("think",3), SCOPE=LS.g("scope","t"), VOICE=LS.g("voice","");
+// ---- temas de la selección
+function temasOf(sub){const out=[];for(const c of (sub==="ALL"?CODES:[sub]))DATA[c].temas.forEach((t,i)=>out.push({c,i,t,key:c+"|"+t.id}));return out}
+const cardsOf=(c,tid,kind)=>DATA[c].cards.filter(k=>k.t===tid&&(!kind||k.kind===kind));
+function curTema(){const L=temasOf(SUB);const k=TEMA[SUB];return L.find(x=>x.key===k)||L[0]}
+// ---- texto hablado
+function speakTxt(t){t=String(t).replace(/<[^>]+>/g,"");
+ t=t.replace(/\b([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÑ0-9\-]{1,9})\s?\(([a-záéíóúñ][^()]{2,80}?)\)/g,(m,a,b)=>(a.replace(/[^A-ZÁÉÍÓÚÑ]/g,"").length>=2?b:a+", "+b+","));
+ t=t.replace(/[★🧠⚠️✅▶▸↳●]/g," ").replace(/O₂/g,"oxígeno").replace(/10⁶/g,"10 elevado a 6").replace(/(\d),(\d+)\s?[x×]\s?(\d{1,3})\s?º?/g,"$1,$2 eje $3").replace(/×/g," por ")
+ .replace(/−/g," menos ").replace(/(^|[^\w)])\s?\+\s?/g,"$1 más ").replace(/(\d)\s?Δ/g,"$1 dioptrías prismáticas").replace(/Δ/g,"delta").replace(/(\d)\s?D\b/g,"$1 dioptrías")
+ .replace(/(\d)\s?mm\b/g,"$1 milímetros").replace(/(\d)\s?cm\b/g,"$1 centímetros").replace(/(\d)\s?%/g,"$1 por ciento").replace(/([A-Za-z]\d?)[′']/g,"$1 prima")
+ .replace(/[º°]/g," grados ").replace(/≈/g," aproximadamente ").replace(/≥/g," mayor o igual que ").replace(/≤/g," menor o igual que ").replace(/±/g," más menos ")
+ .replace(/√/g," raíz de ").replace(/²/g," al cuadrado").replace(/≡/g," coincide con ").replace(/→/g,", ").replace(/·/g,", ").replace(/=/g," igual a ").replace(/[«»*|]/g,"")
+ .replace(/([a-z\d])\s?\/\s?([a-z\d(])/g,"$1 entre $2").replace(/λ/g,"lambda").replace(/ν/g,"nu").replace(/Φ/g,"fi").replace(/\s+([,.:;])/g,"$1").replace(/\s+/g," ").trim();return t}
+// ---- cola de lectura de un tema
+function temaItems(T){const out=[];const t=T.t;
+ for(const [sec,lab] of SECS){if(!INC[sec])continue;
+  if(sec==="test"||sec==="short"){const cs=cardsOf(T.c,t.id,sec);cs.forEach((cd,k)=>{const id=`cd_${sec}_${k}`;
+    out.push({T,sec,el:id,txt:(sec==="test"?"Test "+(k+1)+". ":"Pregunta corta "+(k+1)+". ")+speakTxt(cd.q),think:true});
+    let a=(sec==="test"?"Respuesta: ":"Respuesta modelo: ")+cd.a.map(l=>speakTxt(l.replace(/^- /,""))).join(". ");
+    if(cd.w)a+=". Por qué: "+speakTxt(cd.w); if(cd.k&&cd.k.length)a+=". No pueden faltar: "+speakTxt(cd.k.join(", ")); if(cd.r)a+=". Para recordar: "+speakTxt(cd.r);
+    out.push({T,sec,el:id,txt:a})});continue}
+  (t[sec]||[]).forEach((g,gi)=>g.L.forEach((l,li)=>out.push({T,sec,el:`pg_${sec}_${gi}`,box:l[1],txt:l[0]})))}
+ return out}
+// ---- render
+function renderSubs(){$("#subs").innerHTML=[["ALL","Todas",""],...CODES.map(c=>[c,DATA[c].short,DATA[c].color])].map(([k,l,c])=>`<button class="chip" data-s="${k}" aria-pressed="${SUB===k}" style="${c?"--c:"+c:""}">${l}</button>`).join("");
+ $("#hs").textContent=SUB==="ALL"?"Todas":DATA[SUB].name;document.documentElement.style.setProperty("--tc",SUB==="ALL"?"#0f766e":DATA[SUB].color)}
+function renderTemas(){const L=temasOf(SUB),cur=curTema();$("#temas").innerHTML=L.map(x=>`<button class="chip" data-k="${x.key}" aria-pressed="${x.key===cur.key}" style="--c:${DATA[x.c].color}">${SUB==="ALL"?`<small>${DATA[x.c].short} · </small>`:""}${esc(x.t.n)}</button>`).join("");
+ const b=$(`#temas [aria-pressed=true]`);if(b)b.scrollIntoView({inline:"center",block:"nearest"})}
+function cardHTML(cd,k,sec){const lines=cd.a.map(l=>l.startsWith("- ")?`<li class="sub">${esc(l.slice(2))}</li>`:`<li>${esc(l)}</li>`).join("");
+ return `<div class="cd" id="cd_${sec}_${k}" data-sec="${sec}" data-k="${k}"><p class="q"><b>${k+1}.</b> ${esc(cd.q)}</p><div class="lab" style="color:var(--tc)">${sec==="test"?"Respuesta":"Respuesta modelo"}</div><ol>${lines}</ol>${cd.w?`<p class="w"><span class="lab">Por qué:</span> ${esc(cd.w)}</p>`:""}${cd.k&&cd.k.length?`<p class="k"><span class="lab">No pueden faltar:</span> ${esc(cd.k.join(" · "))}</p>`:""}${cd.r?`<p class="r"><span class="lab">Para recordar:</span> ${esc(cd.r)}</p>`:""}${cd.src?`<details class="src" open><summary>📄 Ver en tus apuntes</summary>${cropHTML(cd.src)}</details>`:""}</div>`}
+function cropHTML(src){const [img,b]=src;const top=Math.max(0,b[1]-.08),bot=Math.min(1,b[3]+.12);const h=bot-top;
+ return `<div class="crop" style="aspect-ratio:auto"><div style="position:relative;overflow:hidden;width:100%;padding-top:0" data-crop="${img}|${top}|${h}|${b.join(",")}"></div></div>`}
+function fillCrops(root){root.querySelectorAll("[data-crop]").forEach(d=>{if(d.dataset.done)return;d.dataset.done=1;const [img,top,h,bb]=d.dataset.crop.split("|");const b=bb.split(",").map(Number);
+ const im=new Image();imgSrc(img).then(u=>im.src=u);im.onload=()=>{const ar=im.naturalHeight/im.naturalWidth;const visH=ar*+h;d.style.paddingTop=(visH*100)+"%";im.style.cssText=`position:absolute;left:0;width:100%;top:${-(+top)/(+h)*100}%;`;
+  const hl=document.createElement("div");hl.className="hl";hl.style.cssText=`position:absolute;left:${b[0]*100}%;width:${(b[2]-b[0])*100}%;top:${(b[1]-top)/h*100}%;height:${(b[3]-b[1])/h*100}%;background:var(--hl);border-radius:4px`;d.append(im,hl)}})}
+function renderEst(){const T=curTema(),t=T.t,m=$("#main");const parts=[];
+ const has={res:(t.res||[]).length,ap:(t.ap||[]).length,ej:(t.ej||[]).length,test:cardsOf(T.c,t.id,"test").length,short:cardsOf(T.c,t.id,"short").length};
+ parts.push(`<h2 class="tt">${esc(t.n)}</h2><p class="lh">${DATA[T.c].name}. Toca una línea de los apuntes para escuchar desde ahí.</p>`);
+ parts.push(`<nav class="secnav">${SECS.filter(([s])=>has[s]).map(([s,l],i)=>`<button data-go="${s}">${i+1} ${l}</button>`).join("")}</nav>`);
+ let n=0;for(const [s,l] of SECS){if(!has[s])continue;n++;
+  parts.push(`<h3 class="sec" id="sec_${s}"><button class="pl" data-plsec="${s}" aria-label="Escuchar ${l}">▶</button>${n}. ${l}</h3>`);
+  if(s==="test")parts.push(`<p class="lh">Solo la respuesta correcta y por qué.</p>`+cardsOf(T.c,t.id,"test").map((cd,k)=>cardHTML(cd,k,"test")).join(""));
+  else if(s==="short")parts.push(cardsOf(T.c,t.id,"short").map((cd,k)=>cardHTML(cd,k,"short")).join(""));
+  else parts.push(t[s].map((g,gi)=>`<div class="pg" id="pg_${s}_${gi}" data-sec="${s}" data-gi="${gi}"><img data-img="${g.img}" width="${g.w}" height="${g.h}" alt="Página ${g.p}"></div>`).join(""))}
+ m.innerHTML=parts.join("");
+
+ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);fillCrops(x.target)}}),{rootMargin:"600px"});$$("details.src").forEach(d=>io.observe(d))}else $$("details.src").forEach(d=>fillCrops(d));
+ m.querySelectorAll("img[data-img]").forEach(im=>imgSrc(im.dataset.img).then(u=>im.src=u));
+ if(PL.on&&PL.q[PL.i])mark(PL.q[PL.i],false)}
+// ---- tarjetas con repaso espaciado
+const BOX=LS.g("box",{}),DAYMS=864e5,IV=[0,1,3,7,15,30];
+const today=()=>Math.floor(Date.now()/DAYMS);
+function deck(){const out=[];for(const c of (SUB==="ALL"?CODES:[SUB]))DATA[c].cards.forEach((cd,i)=>out.push({c,i,cd,id:c+i}));return out}
+const due=x=>{const b=BOX[x.id];return !b||b.d<=today()};
+let FC=null;
+function renderTar(){const D=deck(),dd=D.filter(due),nuevos=D.filter(x=>!BOX[x.id]).length,dom=D.filter(x=>BOX[x.id]&&BOX[x.id].b>=3).length;
+ if(!FC||!dd.find(x=>x.id===FC.id)){const f=dd.filter(x=>BOX[x.id]&&BOX[x.id].b===0);FC=(f.length?f:dd)[Math.floor(Math.random()*(f.length||dd.length))]||null}
+ let h=`<div class="stats"><span>Para hoy <b>${dd.length}</b></span><span>Sin ver <b>${nuevos}</b></span><span>Dominadas <b>${dom}</b> de ${D.length}</span></div>`;
+ if(!FC){$("#main").innerHTML=h+`<div class="fc"><p class="q">¡Hecho por hoy! 🎉</p><p class="lh">Vuelve mañana o cambia de asignatura.</p></div>`;return}
+ const T=DATA[FC.c].temas.find(t=>t.id===FC.cd.t);
+ h+=`<div class="fc" id="fc"><div class="meta">${DATA[FC.c].short} · ${esc(T?T.n:"")} · ${FC.cd.kind==="test"?"Test":"Pregunta corta"}</div><p class="q">${esc(FC.cd.q)}</p><div class="ans">${cardHTML(FC.cd,0,"fc").replace(/<p class="q">.*?<\/p>/,"")}</div>
+ <div class="fbtn" id="fb1"><button class="bs" id="bshow">Mostrar respuesta</button></div><div class="fbtn" id="fb2" hidden><button class="b0" data-r="0">No lo sabía</button><button class="b1" data-r="1">Dudé</button><button class="b2" data-r="2">Lo sabía</button></div></div>`;
+ $("#main").innerHTML=h;$$("#fc details.src").forEach(d=>fillCrops(d))}
+function rateCard(r){const b=BOX[FC.id]||{b:0,d:0};b.b=r===0?0:r===1?Math.max(1,b.b):Math.min(5,b.b+1);b.d=today()+(r===0?0:IV[b.b]);BOX[FC.id]=b;LS.s("box",BOX);FC=null;renderTar()}
+function render(){renderSubs();renderTemas();$$("#modes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===MODE));$("#temas").style.display=MODE==="est"?"":"none";$("#player").hidden=MODE!=="est";MODE==="est"?renderEst():renderTar();updTime()}
+// ---- reproductor
+const PL={on:false,q:[],i:0,timer:null,utt:null,lock:null,tkey:null};
+const synth=window.speechSynthesis;
+function buildQueue(fromT){const L=temasOf(SUB);let list=SCOPE==="s"?L.slice(L.findIndex(x=>x.key===fromT.key)):[fromT];const q=[];list.forEach(T=>q.push(...temaItems(T)));return q}
+function posKey(){return SUB+"|"+SCOPE}
+function savePos(){const it=PL.q[PL.i];if(!it)return;const P=LS.g("pos",{});P[posKey()]={t:it.T.key,sec:it.sec,el:it.el,txt:it.txt.slice(0,40)};LS.s("pos",P)}
+function findIdx(q,p){if(!p)return 0;const i=q.findIndex(x=>x.T.key===p.t&&x.el===p.el&&x.txt.slice(0,40)===p.txt);return i<0?Math.max(0,q.findIndex(x=>x.T.key===p.t)):i}
+function voices(){const vs=synth?synth.getVoices().filter(v=>/^es/i.test(v.lang)):[];return vs}
+function speakNow(txt,done){if(!synth){done();return}synth.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="es-ES";u.rate=RATE;const v=voices().find(v=>v.name===VOICE)||voices().find(v=>/es-ES/i.test(v.lang));if(v)u.voice=v;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;clearInterval(ka);done()};u.onend=fin;u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")fin()};
+ const ka=setInterval(()=>{if(!synth.speaking){clearInterval(ka)}else if(synth.paused)synth.resume()},5000);PL.utt=u;synth.speak(u)}
+function step(){clearTimeout(PL.timer);if(!PL.on)return;const it=PL.q[PL.i];if(!it){stop();$("#now").innerHTML="<b>Terminado.</b> ¡Buen trabajo!";return}
+ if(it.T.key!==curTema().key){TEMA[SUB]=it.T.key;LS.s("tema",TEMA);if(MODE==="est"){renderTemas();renderEst()}}
+ mark(it,true);savePos();updTime();
+ $("#now").innerHTML=`<b>${esc(DATA[it.T.c].short)} · ${esc(it.T.t.n)}</b> · ${SECS.find(s=>s[0]===it.sec)[1]}`;
+ speakNow(it.txt,()=>{if(!PL.on)return;const w=it.think&&INC_THINK()?THINK*1000:250;PL.timer=setTimeout(()=>{PL.i++;step()},w)})}
+const INC_THINK=()=>THINK>0;
+let userScroll=0;window.addEventListener("touchmove",()=>userScroll=Date.now(),{passive:true});window.addEventListener("wheel",()=>userScroll=Date.now(),{passive:true});
+function mark(it,scroll){$$(".pg .hl").forEach(e=>e.remove());$$(".cd.on").forEach(e=>e.classList.remove("on"));const el=document.getElementById(it.el);if(!el||MODE!=="est")return;
+ if(it.box){const b=it.box,h=document.createElement("div");h.className="hl";h.style.cssText=`left:${b[0]*100}%;top:${b[1]*100}%;width:${(b[2]-b[0])*100}%;height:${(b[3]-b[1])*100}%`;el.append(h);
+  if(scroll&&Date.now()-userScroll>6000){const r=el.getBoundingClientRect(),y=r.top+window.scrollY+r.height*b[1]-window.innerHeight*.3;window.scrollTo({top:y,behavior:"smooth"})}}
+ else{el.classList.add("on");if(scroll&&Date.now()-userScroll>6000)el.scrollIntoView({behavior:"smooth",block:"center"})}}
+async function wake(on){try{if(on&&"wakeLock"in navigator){PL.lock=await navigator.wakeLock.request("screen")}else if(PL.lock){PL.lock.release();PL.lock=null}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&PL.on)wake(true)});
+function start(fromT,idx){PL.q=buildQueue(fromT);PL.i=idx!=null?idx:0;PL.on=true;$("#bplay").textContent="⏸";wake(true);
+ if("mediaSession"in navigator){navigator.mediaSession.setActionHandler("pause",()=>stop());navigator.mediaSession.setActionHandler("play",()=>resume());navigator.mediaSession.setActionHandler("nexttrack",()=>jump(1));navigator.mediaSession.setActionHandler("previoustrack",()=>jump(-1))}
+ step()}
+function resume(){const T=curTema();const q=buildQueue(T);const p=LS.g("pos",{})[posKey()];let i=0;if(p&&q.some(x=>x.T.key===p.t)&&(SCOPE==="s"||p.t===T.key))i=findIdx(q,p);start(T,i)}
+function stop(){PL.on=false;if(!PL.q.length||!PL.q[PL.i])$("#now").textContent="Pulsa ▶ para escuchar.";clearTimeout(PL.timer);if(synth)synth.cancel();$("#bplay").textContent="▶";wake(false);updTime()}
+function jump(d){if(!PL.q.length){resume();return}let i=PL.i+d;if(PL.q[PL.i]&&PL.q[PL.i].sec!=="ap"&&PL.q[PL.i].sec!=="res"&&PL.q[PL.i].sec!=="ej"){const el=PL.q[PL.i].el;if(d>0){while(PL.q[i]&&PL.q[i].el===el)i++}else{i=PL.i-1;while(PL.q[i]&&PL.q[i].el===el)i--;const e2=PL.q[i]&&PL.q[i].el;while(PL.q[i-1]&&PL.q[i-1].el===e2)i--}}
+ PL.i=Math.max(0,Math.min(PL.q.length-1,i));if(PL.on)step();else{PL.on=true;$("#bplay").textContent="⏸";wake(true);step()}}
+// tiempo restante
+const secsOf=it=>it.txt.length/(14.5*RATE)+(it.think&&THINK?THINK:.25);
+function fmt(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?`${h} h ${m} min`:`${m} min`}
+function updTime(){let q,i;if(PL.on){q=PL.q;i=PL.i}else{q=buildQueue(curTema());const p=LS.g("pos",{})[posKey()];i=p?findIdx(q,p):0}
+ let s=0,st=0;const tk=q[i]&&q[i].T.key;for(let k=i;k<q.length;k++){const x=secsOf(q[k]);s+=x;if(q[k].T.key===tk)st+=x}
+ $("#tleft").textContent=fmt(s);const e=new Date(Date.now()+s*1000);$("#tend").textContent=(SCOPE==="s"?`tema ${fmt(st)} · `:"")+"fin "+e.toTimeString().slice(0,5)}
+// ---- eventos
+document.addEventListener("click",e=>{const b=e.target.closest("button,label,.pg");if(!b)return;
+ if(b.dataset.s){stop();PL.q=[];$("#now").textContent="Pulsa ▶ para escuchar.";SUB=b.dataset.s;LS.s("sub",SUB);FC=null;render();window.scrollTo(0,0);return}
+ if(b.dataset.k){stop();PL.q=[];$("#now").textContent="Pulsa ▶ para escuchar.";TEMA[SUB]=b.dataset.k;LS.s("tema",TEMA);render();window.scrollTo(0,0);return}
+ if(b.dataset.m){stop();MODE=b.dataset.m;render();return}
+ if(b.dataset.go){userScroll=Date.now();document.getElementById("sec_"+b.dataset.go).scrollIntoView({behavior:"smooth"});return}
+ if(b.dataset.plsec){const T=curTema();const q=buildQueue(T);const i=q.findIndex(x=>x.T.key===T.key&&x.sec===b.dataset.plsec);start(T,Math.max(0,i));return}
+ if(b.classList.contains("pg")){const r=b.getBoundingClientRect(),fy=(e.clientY-r.top)/r.height;const T=curTema();const q=buildQueue(T);
+  let best=-1,bd=9;q.forEach((x,k)=>{if(x.el===b.id&&x.T.key===T.key){const d=Math.abs((x.box[1]+x.box[3])/2-fy);if(d<bd){bd=d;best=k}}});if(best>=0)start(T,best);return}
+ if(b.id==="bshow"){$("#fc").classList.add("show");$("#fb1").hidden=true;$("#fb2").hidden=false;return}
+ if(b.dataset.r){rateCard(+b.dataset.r);return}
+});
+$("#main").addEventListener("click",e=>{const c=e.target.closest(".cd[data-sec]");if(!c||e.target.closest("details")||MODE!=="est")return;const T=curTema();const q=buildQueue(T);const i=q.findIndex(x=>x.T.key===T.key&&x.el===c.id);if(i>=0)start(T,i)});
+$("#bplay").onclick=()=>PL.on?stop():resume();
+$("#bnext").onclick=()=>jump(1);$("#bprev").onclick=()=>jump(-1);
+$("#scope").value=SCOPE;$("#scope").onchange=e=>{SCOPE=e.target.value;LS.s("scope",SCOPE);const was=PL.on;stop();PL.q=[];if(was)resume();else updTime()};
+function renderInc(){$("#inc").innerHTML="<span>Escuchar:</span>"+SECS.map(([k,l])=>`<label class="${INC[k]?"on":""}"><input type="checkbox" data-inc="${k}" ${INC[k]?"checked":""}>${l}</label>`).join("")}
+$("#inc").addEventListener("change",e=>{const k=e.target.dataset.inc;if(!k)return;INC[k]=e.target.checked;if(!Object.values(INC).some(Boolean))INC[k]=true;LS.s("inc",INC);renderInc();const was=PL.on;stop();PL.q=[];if(was)resume();else updTime()});
+// menú
+$("#bmenu").onclick=()=>{$("#menu").hidden=false};$("#bclose").onclick=()=>{$("#menu").hidden=true};$("#menu").onclick=e=>{if(e.target.id==="menu")$("#menu").hidden=true};
+$("#rate").innerHTML=[0.8,0.9,1,1.1,1.25,1.4,1.5,1.75,2].map(r=>`<option value="${r}">${r}×</option>`).join("");$("#rate").value=RATE;$("#rate").onchange=e=>{RATE=+e.target.value;LS.s("rate",RATE);updTime()};
+$("#think").value=THINK;$("#think").onchange=e=>{THINK=+e.target.value;LS.s("think",THINK);updTime()};
+function fillVoices(){const vs=voices();$("#voice").innerHTML=`<option value="">Automática</option>`+vs.map(v=>`<option ${v.name===VOICE?"selected":""}>${esc(v.name)}</option>`).join("")}
+if(synth){fillVoices();synth.onvoiceschanged=fillVoices}$("#voice").onchange=e=>{VOICE=e.target.value;LS.s("voice",VOICE)};
+const TH=LS.g("theme","");if(TH)document.documentElement.dataset.theme=TH;$("#theme").value=TH;$("#theme").onchange=e=>{const v=e.target.value;LS.s("theme",v);if(v)document.documentElement.dataset.theme=v;else delete document.documentElement.dataset.theme};
+$("#breset").onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Pulsa otra vez para confirmar";setTimeout(()=>{delete b.dataset.ok;b.textContent="Borrar progreso de tarjetas"},4000);return}{delete b.dataset.ok;b.textContent="Borrar progreso de tarjetas";for(const k in BOX)delete BOX[k];LS.s("box",BOX);FC=null;render()}};
+renderInc();render();
+try{if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+</script>
+</body>
+</html>
