@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10202b">
+<title>Prácticas de Contactología II · Lámpara de hendidura</title>
+<style>
+:root{--ink:#16222b;--mut:#5a6873;--bg:#f3f5f6;--card:#fff;--line:#d5dbe0;--n1:#8f1d14;--n2:#1f3f9a;--ok:#1b6e20;--ko:#b3261e;--mn:#c66a00;--dark:#10202b}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
+header{position:sticky;top:0;z-index:5;background:var(--dark);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0;flex:1;line-height:1.2;text-wrap:balance}
+header button{background:#ffffff1f;color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-size:14px}
+main{max-width:640px;margin:0 auto;padding:12px 12px 110px}
+h2{font-size:18px;color:var(--n1);margin:14px 0 8px;text-wrap:balance}
+h3{font-size:14px;color:var(--n2);margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.blk{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
+.blk .n{flex:none;width:34px;height:34px;border-radius:50%;background:#c9d0d6;color:#fff;font-weight:700;display:grid;place-items:center}
+.blk.on .n{background:var(--n1)}.blk.on{border-color:var(--n1)}
+.blk b{display:block}.blk small{color:var(--mut)}
+.arrow{width:2px;height:14px;background:#aab3ba;margin:0 0 0 28px}
+.steps{list-style:none;margin:8px 0 0;padding:0}
+.steps button{width:100%;text-align:left;background:#f7f8f9;border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin:4px 0;font:inherit;color:inherit;display:flex;gap:8px;align-items:center}
+.steps .k{font-variant-numeric:tabular-nums;color:var(--n1);font-weight:700;min-width:38px}
+.manos{background:var(--mn);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:1px 6px;margin-left:auto;flex:none}
+.big{width:100%;background:var(--n1);color:#fff;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:700;margin-top:8px}
+.ocu{background:#05090c;border-radius:14px;padding:8px;position:relative}
+.ocu canvas{display:block;width:100%;height:auto;border-radius:10px}
+.vars{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.vars button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font:inherit;font-size:14px;color:inherit}
+.vars button.sel{border-color:var(--n2);background:#e8eeff;color:var(--n2);font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:430px){.two{grid-template-columns:1fr}}
+.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:14px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600}
+ol.sub{margin:0;padding:0;list-style:none}
+ol.sub li{display:flex;gap:8px;padding:4px 0;border-top:1px dashed #e3e7ea}
+ol.sub li:first-child{border-top:0}
+ol.sub .k{color:var(--n1);font-weight:700;font-variant-numeric:tabular-nums;flex:none;min-width:46px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left;vertical-align:top}
+th{background:#eef1f3;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+td.ok{color:var(--ok);font-weight:700}td.ko{color:var(--ko);font-weight:700}
+.digo{background:#eef3ff;border-left:4px solid var(--n2)}
+.mn{background:#fff5e6;border-left:4px solid var(--mn)}
+.err{background:#fdecea;border-left:4px solid var(--ko)}
+.src{font-size:12.5px;color:var(--mut);margin:6px 2px}
+small.ab{font-size:78%;color:var(--mut);font-weight:400}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:none;z-index:6}
+footer .row{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:center}
+footer button{flex:1;white-space:nowrap;font-size:15px;border:1px solid var(--line);background:#f7f8f9;border-radius:10px;padding:12px 6px;font:inherit;font-weight:600;color:inherit}
+footer button.p{background:var(--n1);color:#fff;border-color:var(--n1);flex:1.4}
+footer select{border:1px solid var(--line);border-radius:10px;padding:10px 2px;font-size:14px;font:inherit;background:#fff}
+.say{font-size:14px;color:var(--mut);min-height:20px;margin:6px 2px 0;max-width:640px;margin-inline:auto}
+.calc{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;font-size:15px}
+.calc input[type=range]{width:100%}.res{font-size:20px;font-weight:800;color:var(--n1)}
+.seg{display:flex;gap:6px}.seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:8px;font:inherit}
+.seg button.sel{border-color:var(--n2);background:#e8eeff;font-weight:700;color:var(--n2)}
+button:focus-visible,select:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+</style></head><body>
+<header><button id="back" hidden aria-label="Volver al mapa">‹ Mapa</button><h1 id="ttl">Prácticas de Contactología II · Lámpara de hendidura</h1></header>
+<main id="main"></main>
+<footer id="foot"><div class="row"><button id="prev">‹ Anterior</button><button id="play" class="p">▶ Escuchar</button><button id="next">Siguiente ›</button><select id="rate" aria-label="Velocidad de la voz"><option value="0.9">×0,9</option><option value="1" selected>×1</option><option value="1.15">×1,15</option><option value="1.3">×1,3</option></select></div><div class="say" id="say"></div></footer>
+<script>
+"use strict";
+const LH='<span>lámpara de hendidura</span>';
+const BLOQUES=[
+ {t:'Calibración y preparación',d:'Manos, oculares, distancia interpupilar, colocar al paciente, mandos'},
+ {t:'Ojo sin lente',d:'Todas las técnicas de iluminación, de fuera hacia dentro'},
+ {t:'Lente tórica blanda',d:'Identificar, poner, evaluar, giro, eje y decisión',on:1},
+ {t:'Lente RGP (rígida permeable al gas)',d:'Posición, caída, humectación y fluorograma antes de retirarla'},
+ {t:'Retirar y teñir',d:'Fluoresceína sin lente, tiempo de ruptura lagrimal y tinciones'},
+ {t:'Eversión del párpado',d:'Técnica y hallazgos del tarso'},
+ {t:'Decisión y cálculos',d:'Vale, o qué otra pido y por qué'}];
+/* lámpara: a=ángulo, h=haz, x=aumentos, l=luz, f=filtro */
+const DIF={a:45,h:'Abierto del todo',x:'Bajos (7× a 10×)',l:'Baja',f:'Difusor',w:9};
+const PAR={a:45,h:'Paralelepípedo fijo de 3 mm',x:'Bajos a medios',l:'Media',f:'Ninguno',w:3};
+const SEC={a:45,h:'Mínimo (sección óptica)',x:'Medios a altos',l:'Máxima',f:'Ninguno',w:.5};
+const ESP={a:45,h:'Paralelepípedo',x:'Altos',l:'Media a alta',f:'Ninguno',w:2,esp:1};
+const M_LH={mi:'En el brazo de iluminación: ángulo y anchura del haz',md:'En el joystick: enfoco y me desplazo',oj:'Los dos, por los oculares'};
+const T=[
+{t:'Lavarme las manos e identificar la lente',manos:1,sc:'cuenco',vars:['Del derecho','Del revés'],lamp:null,
+ tu:{mi:'Sujeta el blíster',md:'Lente sobre la yema del índice, sin tocar la cara interna',oj:'A simple vista, con la lente de perfil'},
+ pasos:['Me lavo las manos con jabón neutro y las seco con papel sin pelusa, delante de la profesora.','Leo el blíster: radio base, diámetro, esfera, cilindro, eje y ojo.','Lo comparo con la refracción en gafa del compañero.','Miro la lente de perfil: forma de cuenco = del derecho; forma de plato con el borde abierto = del revés.','Compruebo que no tiene roturas ni depósitos.','Localizo la marca y recuerdo dónde debe quedar. La marca no indica el eje del cilindro: solo sirve para medir el giro.'],
+ tabla:[['ok','Cuenco, borde hacia arriba','Del derecho','La pongo'],['ko','Plato, borde abierto hacia fuera','Del revés','Le doy la vuelta'],['ko','Borde mellado o grieta','Lente rota','No se pone']],
+ digo:'Lente tórica blanda para el ojo derecho: radio base 8,60, diámetro 14,50, menos 2,00 menos 1,25 a 180 grados. Coincide con su refracción en gafa. Está del derecho, íntegra y sin depósitos. La marca de referencia debe quedar a las 6.',
+ mn:'«Cuenco sí, plato no». Y «la marca marca el giro, no el eje».',
+ src:'Cuadernillo de prácticas (hoja «Recibir las lentes») y apuntes de Contactología II, tema 1, apartado 4 (marcas).',
+ voz:[[0,'Paso uno. Manos recién lavadas. Leo el blíster en voz alta: radio base, diámetro, esfera, cilindro, eje y ojo, y lo comparo con la gafa del compañero.'],[0,'Pongo la lente sobre la yema del índice y la miro de perfil. Si tiene forma de cuenco, está del derecho.'],[1,'Si el borde se abre hacia fuera como un plato, está del revés y le doy la vuelta.'],[0,'Compruebo que no está rota y localizo la marca. Recuerda: la marca no indica el eje, solo sirve para medir el giro.']]},
+{t:'Poner la lente',manos:1,sc:'poner',lamp:null,
+ tu:{mi:'Sujeta el párpado superior por las pestañas',md:'Lente en la yema del índice; el dedo medio baja el párpado inferior',oj:'A simple vista. La lámpara está retirada hacia mí'},
+ pasos:['Aviso al compañero: «Voy a sujetarte los párpados; mira al frente».','Sujeto el párpado superior por las pestañas y bajo el inferior con el dedo medio.','Apoyo la lente sobre la córnea.','Suelto primero el párpado inferior y después el superior.','Le pido que parpadee suave.'],
+ digo:'Voy a sujetarte los párpados; mira al frente. Ya está, parpadea despacio. Al principio la notarás y puede lagrimear: es normal.',
+ mn:'Al soltar: «primero abajo, luego arriba» (inferior y después superior).',
+ src:'Cuadernillo de prácticas, hoja «Recibir las lentes, identificarlas y ponérselas al compañero».',
+ voz:[[0,'Paso dos. Poner la lente. Con la mano izquierda sujeto el párpado superior por las pestañas. Con el dedo medio de la derecha bajo el párpado inferior. La lente va en la yema del índice.'],[0,'El compañero mira al frente. Apoyo la lente en la córnea, suelto primero el párpado inferior y luego el superior, y le pido que parpadee suave.']]},
+{t:'Esperar a que se estabilice',sc:'espera',lamp:null,
+ tu:{mi:'Libre',md:'Libre',oj:'No evalúo todavía'},
+ pasos:['Espero 30 minutos como mínimo antes de evaluar.','Motivo 1: lagrimeo reflejo. Con lágrima de más, la lente se mueve más de lo real.','Motivo 2: el giro de los primeros minutos es errático. Solo vale el giro estable.','Si en el examen hay menos tiempo, evalúo igual y lo digo.'],
+ digo:'Espero 30 minutos de estabilización: antes, con el lagrimeo reflejo, la lente se movería más de lo real y el giro aún no es estable.',
+ mn:'«Tórica y rígida, treinta; blanda esférica, veinte».',
+ src:'Manual de prácticas de Contactología II, prácticas 3, 4 y 5 (30 minutos); práctica 2 (20 minutos en blanda esférica).',
+ voz:[[0,'Paso tres. Esperar. El manual pide treinta minutos como mínimo. Al principio el ojo lagrimea, la lente flota y gira de forma errática. Si evalúo antes, mido una lente que aún se está colocando.']]},
+{t:'Posición y centrado',sc:'centrado',vars:['Centrada','Descentrada'],lamp:DIF,tu:M_LH,
+ pasos:['Pongo iluminación difusa a 45º, haz abierto, filtro difusor, pocos aumentos y luz baja.','El compañero mira al frente (posición primaria de mirada).','Miro el centro de la lente respecto al centro de la córnea.','Digo dónde queda respecto a los párpados: la tórica blanda es siempre interpalpebral.'],
+ tabla:[['ok','Centrada sobre la córnea','Buena posición','Sigo evaluando'],['ko','Desplazada y deja limbo al aire','Lente abierta o diámetro pequeño','Radio base más cerrado o más diámetro']],
+ digo:'Iluminación difusa a 45 grados y pocos aumentos, posición primaria de mirada. La lente está centrada sobre la córnea y su posición es interpalpebral.',
+ mn:'«Blanda tórica = interpalpebral, siempre».',
+ src:'Manual de prácticas (tabla de iluminaciones, práctica 2). Criterios de la profesora: difusa a 45º; la tórica blanda siempre es interpalpebral.',
+ voz:[[0,'Paso cuatro. Posición y centrado. Mano izquierda en el brazo de iluminación, mano derecha en el joystick, y miro con los dos ojos. Difusa a cuarenta y cinco grados, haz abierto y pocos aumentos.'],[0,'Miro el centro de la lente respecto a la córnea. Aquí está centrada, y digo que su posición es interpalpebral.'],[1,'Si queda desplazada y deja limbo al aire, la lente está abierta o le falta diámetro.']]},
+{t:'Cobertura: distancia del borde al limbo',sc:'cobertura',vars:['Sobrepasa el limbo','Limbo al aire'],lamp:PAR,tu:M_LH,
+ pasos:['Estrecho el haz hasta el paralelepípedo fijo de 3 mm: es mi regla.','Lo llevo al borde de la lente a las 3 (nasal en el ojo derecho).','Comparo la distancia del borde de la lente al limbo con los 3 mm del haz.','Repito a las 6, a las 9 (temporal) y a las 12, y digo cada hora en voz alta.','A las 12 y a las 6 el párpado tapa el borde de la lente: lo aparto con el dedo para poder verlo.','Nunca uso el menisco lagrimal como referencia de medida.'],
+ tabla:[['ok','El borde sobrepasa el limbo 1 mm o más en las cuatro horas','Cobertura completa','Mismo diámetro'],['ko','En alguna hora el limbo queda al aire o a menos de 1 mm','Cobertura insuficiente','Más diámetro']],
+ digo:'Mido con el paralelepípedo de 3 milímetros. A las 3, nasal, el borde sobrepasa el limbo algo más de 1 milímetro. A las 6, igual. A las 9, temporal, igual. A las 12, igual. La cobertura corneal es completa.',
+ mn:'«3 de regla, 1 de margen»: haz de 3 mm para medir; 1 mm mínimo más allá del limbo.',
+ src:'Apuntes de Contactología II: «cubrir la córnea y sobrepasar el limbo al menos 1 mm» (lentes blandas estándar). Manual: «sobrepasando limbo esclero-corneal». Criterio de la profesora: medir con el paralelepípedo fijo de 3 mm, nunca con el menisco.',
+ voz:[[0,'Paso cinco. Cobertura. Con la mano izquierda estrecho el haz hasta el paralelepípedo fijo de tres milímetros. Es mi regla.'],[0,'Lo llevo al borde de la lente y comparo la distancia del borde al limbo con esos tres milímetros. Lo hago a las tres, a las seis, a las nueve y a las doce, y nombro cada hora en voz alta.'],[0,'La lente debe sobrepasar el limbo al menos un milímetro en todo el contorno.'],[1,'Si en alguna hora el limbo queda al aire, la cobertura es insuficiente y pido más diámetro.']]},
+{t:'Cobertura en las miradas (test de Josephson)',sc:'josephson',vars:['Cubre','Descubre'],lamp:DIF,tu:M_LH,
+ pasos:['Vuelvo a difusa a 45º con pocos aumentos.','Pido que mire a la derecha, a la izquierda y arriba.','En cada mirada compruebo que la lente sigue cubriendo la córnea.','Al volver al frente, la lente debe recuperar su posición fácil y rápido.'],
+ tabla:[['ok','Cubre en todas las miradas y vuelve rápido','Test correcto','Sigo'],['ko','Descubre córnea o tarda en volver','Lente abierta o diámetro pequeño','Radio base más cerrado o más diámetro']],
+ digo:'Test de Josephson: en mirada a la derecha, a la izquierda y arriba la lente sigue cubriendo la córnea, y al volver a posición primaria recupera su sitio con rapidez.',
+ src:'Manual de prácticas, práctica 2 (centrado y cobertura en posiciones diagnósticas). Apuntes de Contactología II, tema 1, apartado 9.3.2.3.',
+ voz:[[0,'Paso seis. Test de Josephson. Con difusa, pido que mire a un lado, al otro y arriba. La lente debe seguir cubriendo la córnea y volver rápido a su sitio.'],[1,'Si al mirar a un lado descubre córnea o tarda en volver, está abierta o le falta diámetro.']]},
+{t:'Movimiento con el parpadeo',sc:'movimiento',vars:['Correcto','Nulo','Excesivo'],lamp:PAR,tu:M_LH,
+ pasos:['Coloco el paralelepípedo de 3 mm junto al borde inferior de la lente, a las 6.','Pido que parpadee normal.','Miro cuánto sube el borde con cada parpadeo y lo comparo con los 3 mm del haz.','Lo normal en la tórica es 0,50 mm o más: una sexta parte del haz.'],
+ tabla:[['ok','Sube 0,50 mm o más y vuelve','Pasa lágrima bajo la lente','Mismo radio base'],['ko','No se mueve','Lente cerrada','Radio base mayor (más plano)'],['ko','Movimiento brusco y amplio','Lente abierta','Radio base menor (más cerrado)']],
+ digo:'A las 6, con el paralelepípedo de 3 milímetros como referencia, el borde inferior sube unos 0,5 milímetros con cada parpadeo y vuelve a su posición: movimiento correcto.',
+ mn:'«No se mueve, más plana; baila, más cerrada».',
+ src:'Apuntes de Contactología II, tema 1, apartado 9.3.2.3 (movimiento ≥ 0,50 mm). Manual, prácticas 3 a 5: movimiento con cada parpadeo que permita el paso de lágrima.',
+ voz:[[0,'Paso siete. Movimiento. Pongo el paralelepípedo de tres milímetros junto al borde inferior, a las seis, y pido que parpadee.'],[0,'El borde sube con cada parpadeo y vuelve. Lo normal es medio milímetro o más: una sexta parte del haz.'],[1,'Si no se mueve nada, la lente está cerrada: pido un radio base mayor, más plano.'],[2,'Si el movimiento es brusco y amplio, está abierta: pido un radio base menor, más cerrado.']]},
+{t:'Test push-up',manos:1,sc:'pushup',vars:['Recupera','Nulo','Brusco'],lamp:DIF,
+ tu:{mi:'En el brazo de iluminación',md:'El índice empuja el párpado inferior hacia arriba, contra el borde de la lente a las 6',oj:'Los dos, por los oculares'},
+ pasos:['Con el dedo sobre el párpado inferior empujo el borde de la lente hacia arriba, desde las 6.','Suelto y miro cómo vuelve.'],
+ tabla:[['ok','Se desplaza y vuelve suave','Ajuste correcto','Mismo radio base'],['ko','No se desplaza','Lente cerrada','Curva base más abierta (radio mayor)'],['ko','Movimiento muy brusco','Lente muy abierta, siempre incómoda','Radio base más cerrado (menor)']],
+ digo:'Push-up desde las 6 con el párpado inferior: la lente se desplaza hacia arriba y recupera su posición de forma suave. Ajuste correcto.',
+ src:'Manual de prácticas, práctica 2 (push-up).',
+ voz:[[0,'Paso ocho. Push-up, con las manos lavadas. Con el dedo sobre el párpado inferior empujo el borde de la lente hacia arriba y suelto. Debe desplazarse y volver suave.'],[1,'Si no se desplaza, está cerrada.'],[2,'Si salta de forma brusca, está muy abierta.']]},
+{t:'Estado de la lente y perfil del borde',sc:'borde',vars:['Borde tangencial','Indentación'],lamp:SEC,tu:M_LH,
+ pasos:['Con difusa repaso la superficie: depósitos, arañazos, deterioro, burbujas.','Paso a sección óptica: haz mínimo, luz máxima, más aumentos.','Llevo el corte al borde de la lente a las 3 y después a las 9.','Miro el perfil lente–conjuntiva: el borde debe apoyar tangencial, sin hundirse.','Compruebo que no hay hiperemia nueva ni vasos comprimidos.'],
+ tabla:[['ok','Borde tangencial a la conjuntiva','No comprime','Sigo'],['ko','Indentación conjuntival o burbujas atrapadas','Lente cerrada','Radio base mayor (más plano)']],
+ digo:'Superficie de la lente sin depósitos ni deterioro. En sección óptica, a las 3 y a las 9, el borde apoya tangencial a la conjuntiva, sin indentación ni hiperemia.',
+ src:'Manual de prácticas, práctica 2: difusa para el estado de la lente; focal directa para el corte transversal córnea–lente. Apuntes, tema 1, 9.5.1.5 (cerrada: burbujas e impresión escleral).',
+ voz:[[0,'Paso nueve. Estado y borde. Con difusa repaso la superficie de la lente. Después cierro el haz al mínimo, subo la luz y los aumentos, y hago una sección óptica en el borde, a las tres y a las nueve.'],[0,'El borde debe apoyar tangencial a la conjuntiva.'],[1,'Si se hunde y deja indentación, la lente está cerrada.']]},
+{t:'Localizar la marca y descartar desplazamiento',sc:'marca',vars:['Marca a las 6','Solo desplazada'],lamp:{a:45,h:'Estrecho',x:'Bajos a medios',l:'Media',f:'Ninguno',w:.8},tu:M_LH,
+ pasos:['Busco la marca con un haz fino; la dispersión escleral ayuda a encontrarla rápido.','Digo dónde debería estar (por ejemplo, a las 6) y dónde está.','Antes de hablar de giro, compruebo si la lente solo está desplazada hacia un lado.','Referencia correcta: el centro de la lente, no el centro de la pupila.'],
+ tabla:[['ok','Marca en su sitio','Sin giro','Mismo eje de la gafa'],['ko','Marca fuera de su sitio con lente desplazada','Puede ser desplazamiento, no giro','Mido respecto al centro de la lente']],
+ digo:'Localizo la marca de referencia a las 6. Descarto desplazamiento horizontal de la lente antes de valorar el giro, tomando como referencia el centro de la lente y no el de la pupila.',
+ src:'Apuntes de Contactología II, tema 1, apartado 9.5.2.1.',
+ voz:[[0,'Paso diez. La marca. La busco con un haz fino. Antes de hablar de giro compruebo que la lente no esté solo desplazada hacia un lado.'],[1,'Aquí la marca parece girada si la comparo con la pupila, pero la lente solo se ha desplazado. La referencia es el centro de la lente.']]},
+{t:'Medir el giro',sc:'giro',vars:['Sin giro','10º a mi izquierda','20º a mi derecha'],lamp:{a:0,h:'Estrecho, girado hasta la marca',x:'Bajos a medios',l:'Media',f:'Ninguno',w:.5,rot:1},
+ tu:{mi:'Gira la hendidura (inclina la lámpara) hasta la marca',md:'En el joystick: microscopio centrado en la lente',oj:'Los dos por los oculares; después leo la escala de grados por fuera'},
+ pasos:['Centro el microscopio en la lente.','Inclino la lámpara: giro la hendidura estrecha hasta que pase por la marca y por el centro de la lente.','Leo los grados en la escala.','Digo hacia qué lado gira, visto por mí: a mi izquierda o a mi derecha.'],
+ tabla:[['ok','0º','No gira','Mismo eje de la gafa'],['ok','Menos de 20º y estable','Se compensa','Regla DRIS sobre el eje de la gafa'],['ko','Más de 20º aunque sea estable','Posible defecto de fabricación','Otra lente o diseño']],
+ digo:'Con el microscopio centrado en la lente, inclino la lámpara hasta alinear la hendidura con la marca: está girada 10 grados hacia mi izquierda, sentido horario.',
+ mn:'A las 6, «a mi izquierda = horario; a mi derecha = antihorario».',
+ src:'Apuntes de Contactología II, tema 1, apartado 9.5.2. Criterio de la profesora: microscopio centrado e inclinar la lámpara para leer los grados.',
+ voz:[[0,'Paso once. Medir el giro. Centro el microscopio en la lente con la mano derecha. Con la izquierda inclino la lámpara: giro la hendidura estrecha hasta que pase por la marca y por el centro de la lente. Leo los grados en la escala.'],[0,'Aquí la marca está a las seis: no hay giro.'],[1,'Aquí la marca se ha ido diez grados hacia mi izquierda: giro horario.'],[2,'Y aquí, veinte grados hacia mi derecha: giro antihorario.']]},
+{t:'¿El giro es estable?',sc:'estable',vars:['Estable','Inestable'],lamp:{a:0,h:'Estrecho, sobre la marca',x:'Bajos a medios',l:'Media',f:'Ninguno',w:.5,rot:1},tu:M_LH,
+ pasos:['Pido varios parpadeos y miradas a los lados.','Vuelvo a medir el giro.','La marca debe quedar siempre en la misma posición con cada parpadeo.'],
+ tabla:[['ok','Vuelve siempre al mismo sitio','Giro estable','Lo compenso con DRIS'],['ko','Cambia de cuantía y de sentido','Giro errático: lente abierta','No compenso: cambio el radio base o el diseño']],
+ digo:'Tras varios parpadeos repito la medida: la marca vuelve siempre a 10 grados a mi izquierda. El giro es estable.',
+ src:'Manual de prácticas, prácticas 3 a 5 (estabilización). Apuntes, tema 1, 9.5.1.5 y 9.5.2.3.',
+ voz:[[0,'Paso doce. Estabilidad. Pido varios parpadeos y vuelvo a medir. Si la marca vuelve siempre al mismo sitio, el giro es estable y se puede compensar.'],[1,'Si cambia de cuantía y de sentido con cada parpadeo, es errático: la lente está abierta y no se compensa.']]},
+{t:'Recuperación rotacional',manos:1,sc:'recupera',vars:['Vuelve','Se queda','Sigue girando'],lamp:DIF,
+ tu:{mi:'En el brazo de iluminación',md:'La yema del dedo sobre el párpado inferior hace un movimiento redondo que gira la lente',oj:'Los dos, por los oculares'},
+ pasos:['Con la yema del dedo sobre el párpado inferior hago un movimiento redondo y saco la marca de su sitio.','Suelto y pido que parpadee.','Miro si la marca vuelve a su posición en pocos parpadeos.'],
+ tabla:[['ok','Vuelve a su sitio en pocos parpadeos','Estabiliza bien','Sigo'],['ko','Se queda donde la dejo','Lente cerrada','Radio base mayor (más plano)'],['ko','Sigue girando','Lente abierta','Radio base menor (más cerrado)']],
+ digo:'Giro la lente con un movimiento circular sobre el párpado inferior y la marca recupera su posición en pocos parpadeos: buena recuperación rotacional.',
+ src:'Criterio de la profesora (movimiento redondo con la yema sobre el párpado inferior). Apuntes, tema 1, 9.5.1.5.',
+ voz:[[0,'Paso trece. Recuperación rotacional, con las manos lavadas. Con la yema del dedo sobre el párpado inferior hago un movimiento redondo y saco la marca de su sitio. Suelto y pido que parpadee. Debe volver en pocos parpadeos.'],[1,'Si se queda donde la dejo, la lente está cerrada.'],[2,'Si sigue girando sin parar, está abierta.']]},
+{t:'Hidratación de la lente (reflexión especular)',sc:'especular',vars:['Lisa y brillante','Zonas secas'],lamp:ESP,
+ tu:{mi:'Ajusta el ángulo hasta que aparece el reflejo',md:'En el joystick: enfoco el reflejo',oj:'Uno solo: el reflejo se ve por un ocular'},
+ pasos:['Coloco iluminación y observación de modo que el ángulo de incidencia sea igual al de reflexión; entre ambos, 45º.','Es una técnica monocular: el reflejo aparece por un solo ocular.','Veré además un paralelepípedo algo desenfocado: no me fijo en él, sino en el reflejo.','Miro la lágrima sobre la lente recién parpadeada y al dejar de parpadear.'],
+ tabla:[['ok','Reflejo liso y brillante','Superficie bien humectada','Mismo material'],['ko','Al dejar de parpadear aparecen puntos secos','La lente se seca','Otro material']],
+ digo:'Reflexión especular, técnica monocular: la película lagrimal sobre la lente es lisa y brillante, sin zonas de desecación. La lente está bien hidratada.',
+ mn:'«Especular = un ocular» y «ángulo que entra = ángulo que sale».',
+ src:'Manual de prácticas, práctica 1 (reflexión especular) y tabla de la práctica 2 (reflexión especular → lágrima). Nota de clase: parpadea y se ve bien; deja de parpadear y aparecen puntos → se seca.',
+ voz:[[0,'Paso catorce. Hidratación, con reflexión especular. Muevo el brazo de iluminación hasta que el ángulo de entrada de la luz es igual al de salida. El reflejo aparece por un solo ocular: es una técnica monocular.'],[0,'Si la lágrima sobre la lente es lisa y brillante, está bien hidratada.'],[1,'Si al dejar de parpadear aparecen puntos secos, la lente se seca: otro material.']]},
+{t:'Comodidad y agudeza visual',sc:'av',vars:['Estable','Fluctúa'],lamp:null,
+ tu:{mi:'Libre',md:'Libre',oj:'Fuera de la lámpara: optotipo'},
+ pasos:['Pregunto cómo la nota: la comodidad debe mejorar con el tiempo de porte.','Compruebo la agudeza visual: buena y estable con el parpadeo.','Sobre la tórica de prueba no hago sobrerrefracción esferocilíndrica: da resultados confusos.'],
+ tabla:[['ok','Agudeza visual buena y estable','Lente estable','Sigo'],['ko','Fluctúa con el parpadeo','Lente abierta o cerrada','Reviso movimiento y giro'],['ko','La comodidad no mejora','Lente muy abierta, o material o diseño inadecuado','Otra lente']],
+ digo:'La comodidad mejora con el porte. La agudeza visual es buena y estable con el parpadeo. No realizo sobrerrefracción esferocilíndrica sobre la lente de prueba.',
+ src:'Manual de prácticas, práctica 2 (comodidad y agudeza visual) y prácticas 3 a 5 (no sobrerrefracción esferocilíndrica).',
+ voz:[[0,'Paso quince. Comodidad y agudeza visual. Pregunto cómo la nota y compruebo que ve bien y estable con el parpadeo. Sobre la tórica de prueba no hago sobrerrefracción esferocilíndrica.'],[1,'Si la visión fluctúa con el parpadeo, la lente está abierta o cerrada.']]},
+{t:'Calcular el eje: regla DRIS',sc:'dris',lamp:null,
+ pasos:['DRIS = derecha resta, izquierda suma. Derecha e izquierda son las mías, mirando de frente al paciente.','Se aplica siempre sobre el eje de la refracción en gafa, nunca sobre el de la lente de prueba.','Solo si el giro es estable y menor de 20º.','Regla de Snyder: cada 10º fuera de eje dejan sin corregir un tercio del cilindro.','La potencia es la de la gafa, con distometría si supera 4,00 dioptrías.'],
+ digo:'Giro estable de 10 grados a mi izquierda: izquierda suma. 180 más 10 son 190, es decir, eje 10. Pido la misma potencia de la gafa con el eje a 10 grados.',
+ mn:'DRIS: Derecha Resta, Izquierda Suma.',
+ src:'Apuntes de Contactología II, tema 1, apartados 9.5.3 y 9.5.4. Manual de prácticas, prácticas 3 a 5.',
+ voz:[[0,'Paso dieciséis. El eje. Regla DRIS: derecha resta, izquierda suma. Derecha e izquierda son las mías. Se aplica sobre el eje de la gafa.'],[0,'Ejemplo: eje de la gafa ciento ochenta, giro estable de diez grados a mi izquierda. Izquierda suma: ciento noventa, que es eje diez.'],[0,'Con el calculador de abajo puedes probar otros giros. Cada diez grados fuera de eje dejan sin corregir un tercio del cilindro.']]},
+{t:'Decisión: ¿vale o pido otra?',sc:null,lamp:null,
+ pasos:['Decido siempre en este orden y digo el dato que lo justifica.','Primero la adaptación física (diámetro y radio base); después el giro; al final la potencia.','La lente definitiva debe comportarse y girar igual que la de prueba.'],
+ tabla:[['ko','Limbo al aire o menos de 1 mm','Falta cobertura','Más diámetro'],['ko','Sin movimiento, indentación, marca fija','Cerrada','Radio base mayor (más plano)'],['ko','Movimiento brusco, descentrada, giro errático','Abierta','Radio base menor (más cerrado)'],['ko','Giro estable de más de 20º','Posible defecto de fabricación','Otra lente o diseño'],['ok','Giro estable de menos de 20º','Compensable','Mismo radio y diámetro; eje con DRIS'],['ok','Todo correcto y sin giro','Vale','La misma lente, eje de la gafa']],
+ digo:'La lente está centrada, sobrepasa el limbo más de 1 milímetro en las cuatro horas, se mueve 0,5 milímetros con el parpadeo y el giro es estable, de 10 grados a mi izquierda. La lente es válida: pido el mismo radio base y diámetro, la potencia de la gafa y el eje a 10 grados.',
+ mn:'Orden: «Diámetro, Radio, Giro, Potencia».',
+ src:'Manual de prácticas, prácticas 2 a 5, y apuntes de Contactología II, tema 1.',
+ voz:[[0,'Paso diecisiete. La decisión. Siempre en el mismo orden: cobertura, que se arregla con el diámetro; movimiento y borde, que se arreglan con el radio base; después el giro; y al final la potencia. Y digo el dato que justifica cada cosa.']]},
+{t:'Retirar la lente. Fluoresceína solo después',manos:1,sc:'retirar',lamp:null,
+ tu:{mi:'Sujeta el párpado superior si hace falta',md:'Baja el párpado inferior, desliza la lente hacia la esclera inferior y la pinza con las yemas',oj:'A simple vista'},
+ pasos:['Con la tórica puesta no se instila fluoresceína: penetra en la lente blanda.','Aviso: «Te voy a quitar la lente; mira hacia arriba».','Bajo el párpado inferior, deslizo la lente hacia la esclera inferior y la pinzo con pulgar e índice (yemas, no uñas).','Ahora sí: fluoresceína con la lente ya retirada, para buscar tinciones. Sigue en el bloque 5.'],
+ digo:'Retiro la lente antes de instilar fluoresceína, porque la fluoresceína penetra en las lentes blandas. Ahora, sin lente, instilo fluoresceína para comprobar la integridad corneal.',
+ err:'Error que suspende: poner fluoresceína con la tórica puesta. En la tórica, la tinción va siempre después de sacar la lente.',
+ src:'Manual de prácticas, práctica 1 (la fluoresceína penetra en las lentes blandas) y práctica 2 (retirar la lente e instilar fluoresceína). Corrección de la profesora en el examen.',
+ voz:[[0,'Paso dieciocho, el más importante. Con la tórica puesta no se pone fluoresceína, porque penetra en la lente blanda.'],[0,'Con las manos lavadas, pido que mire arriba, bajo el párpado inferior, deslizo la lente hacia abajo y la pinzo con las yemas.'],[0,'Solo entonces, sin lente, instilo fluoresceína para buscar tinciones.']]}
+];
+/* ---------- estado ---------- */
+let cur=-1,vr=0,t0=performance.now(),tok=0,playing=false,raf=0,frozen=null;
+const $=s=>document.querySelector(s),main=$('#main');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function home(){stop();cur=-1;$('#back').hidden=true;$('#foot').style.display='none';$('#ttl').textContent='Prácticas de Contactología II · Lámpara de hendidura';cancelAnimationFrame(raf);
+ let h=(/github\.io$/.test(location.hostname)?'<p style="margin:0"><a href="./" style="color:var(--n2);font-weight:600">‹ Volver a Finales</a></p>':'')+'<h2>Mapa del examen práctico</h2><p class="src">Pulsa un paso para verlo, o reproduce el bloque entero. Ojo de ejemplo: el derecho. En el izquierdo, nasal y temporal se invierten.</p>';
+ BLOQUES.forEach((b,i)=>{h+=(i?'<div class="arrow"></div>':'')+'<div class="blk'+(b.on?' on':'')+'"><div class="n">'+(i+1)+'</div><div style="flex:1"><b>'+b.t+'</b><small>'+b.d+(b.on?'':' · en preparación')+'</small>';
+  if(b.on){h+='<button class="big" id="all">▶ Reproducir todo el bloque</button><ol class="steps">'+T.map((s,j)=>'<li><button data-j="'+j+'"><span class="k">3.'+(j+1)+'</span><span>'+s.t+'</span>'+(s.manos?'<span class="manos">MANOS</span>':'')+'</button></li>').join('')+'</ol>'}
+  h+='</div></div>'});
+ main.innerHTML=h;main.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>show(+b.dataset.j));$('#all').onclick=()=>{show(0);run()};scrollTo(0,0)}
+function lampSVG(L){if(!L)return '<p class="src" style="margin:0">Lámpara retirada hacia mí: este paso se hace a simple vista.</p>';
+ const a=L.a*Math.PI/180,ex=110,ey=34,len=92,lx=ex-Math.sin(a)*len,ly=ey+Math.cos(a)*len,w=Math.max(1.5,L.w*1.6);
+ let s='<svg viewBox="0 0 220 150" role="img" aria-label="Lámpara vista desde arriba" style="width:100%;height:auto"><circle cx="'+ex+'" cy="'+(ey-12)+'" r="16" fill="#f4efe9" stroke="#8a949c"/><circle cx="'+ex+'" cy="'+(ey-1)+'" r="6" fill="#6b4a2b"/><text x="'+(ex+22)+'" y="'+(ey-12)+'" font-size="10" fill="#5a6873">ojo derecho</text>';
+ s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+ex+'" y2="128" stroke="#1f3f9a" stroke-width="2" stroke-dasharray="4 3"/><rect x="'+(ex-15)+'" y="122" width="30" height="20" rx="4" fill="#1f3f9a"/><text x="'+(ex+20)+'" y="137" font-size="10" fill="#1f3f9a">microscopio (yo)</text>';
+ if(L.rot){s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+ex+'" y2="118" stroke="#e0a000" stroke-width="3" opacity=".8"/><text x="8" y="80" font-size="10" fill="#8a6200">luz de frente;</text><text x="8" y="92" font-size="10" fill="#8a6200">giro la hendidura</text>'}
+ else{s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+lx+'" y2="'+ly+'" stroke="#e0a000" stroke-width="'+w+'" stroke-linecap="round" opacity=".85"/><circle cx="'+lx+'" cy="'+ly+'" r="9" fill="#e0a000"/><text x="'+(lx-34)+'" y="'+(ly+22)+'" font-size="10" fill="#8a6200">luz (temporal)</text>';
+  s+='<path d="M'+ex+' '+(ey+34)+' A34 34 0 0 1 '+(ex-Math.sin(a)*34)+' '+(ey+Math.cos(a)*34)+'" fill="none" stroke="#8f1d14" stroke-width="1.5"/><text x="'+(ex-30)+'" y="'+(ey+50)+'" font-size="12" font-weight="700" fill="#8f1d14">'+L.a+'º</text>';
+  if(L.esp)s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+(ex+Math.sin(a)*60)+'" y2="'+(ey+Math.cos(a)*60)+'" stroke="#e0a000" stroke-width="2" stroke-dasharray="3 3"/><text x="'+(ex+34)+'" y="'+(ey+62)+'" font-size="10" fill="#8a6200">reflejo</text>'}
+ s+='</svg><dl class="kv"><dt>Ángulo</dt><dd>'+(L.rot?'De frente (0º)':L.a+'º'+(L.esp?' entre luz y observación':''))+'</dd><dt>Haz</dt><dd>'+L.h+'</dd><dt>Aumentos</dt><dd>'+L.x+'</dd><dt>Luz</dt><dd>'+L.l+'</dd><dt>Filtro</dt><dd>'+L.f+'</dd></dl>';return s}
+function show(j,keep){cur=j;vr=0;t0=performance.now();const s=T[j],n='3.'+(j+1);$('#back').hidden=false;$('#foot').style.display='block';$('#ttl').textContent=n+' · '+s.t;
+ let h='';
+ if(s.sc)h+='<p class="src" style="margin:0 2px 4px"><b>'+(s.lamp?'Lo que veo por el ocular':'Lo que veo')+'</b> · dibujo a escala</p><div class="ocu"><canvas id="cv" width="720" height="720"></canvas></div>';
+ if(s.vars)h+='<div class="vars" id="vars">'+s.vars.map((v,i)=>'<button data-v="'+i+'"'+(i?'':' class="sel"')+'>'+v+'</button>').join('')+'</div>';
+ if(s.manos)h+='<div class="card mn"><b>MANOS:</b> este paso se hace con las manos recién lavadas.</div>';
+ if(s.err)h+='<div class="card err"><b>'+s.err+'</b></div>';
+ if(s.tu)h+='<div class="two"><div class="card"><h3>'+n+'.1 · La lámpara</h3>'+lampSVG(s.lamp)+'</div><div class="card"><h3>'+n+'.2 · Yo</h3><dl class="kv"><dt>Mano izquierda</dt><dd>'+s.tu.mi+'</dd><dt>Mano derecha</dt><dd>'+s.tu.md+'</dd><dt>Ojos</dt><dd>'+s.tu.oj+'</dd></dl></div></div>';
+ h+='<div class="card"><h3>'+n+'.3 · Qué hago</h3><ol class="sub">'+s.pasos.map((p,i)=>'<li><span class="k">'+n+'.3.'+(i+1)+'</span><span>'+p+'</span></li>').join('')+'</ol></div>';
+ if(s.sc==='dris')h+='<div class="card"><h3>'+n+'.4 · Calculador</h3><div class="calc"><label for="eje">Eje de la gafa</label><input id="eje" type="range" min="5" max="180" step="5" value="180"><b id="ejev">180º</b><label for="gir">Giro que veo</label><input id="gir" type="range" min="0" max="30" step="5" value="10"><b id="girv">10º</b></div><div class="seg" style="margin:10px 0" id="lado"><button data-l="1" class="sel">A mi izquierda (suma)</button><button data-l="-1">A mi derecha (resta)</button></div><div id="res"></div><p class="src">Cilindro de ejemplo para el residual: −1,25 dioptrías.</p></div>';
+ if(s.tabla)h+='<div class="card"><h3>'+n+'.'+(s.sc==='dris'?5:4)+' · Lo que veo y lo que significa</h3><div class="tw"><table><tr><th>Veo</th><th>Significa</th><th>Qué hago o pido</th></tr>'+s.tabla.map(r=>'<tr><td class="'+r[0]+'">'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>').join('')+'</table></div></div>';
+ h+='<div class="card digo"><h3>Lo que digo en voz alta</h3>«'+s.digo+'»</div>';
+ if(s.mn)h+='<div class="card mn"><b>Para recordar:</b> '+s.mn+'</div>';
+ h+='<p class="src"><b>De dónde sale:</b> '+s.src+'</p>';
+ main.innerHTML=h;if(s.vars)main.querySelectorAll('#vars button').forEach(b=>b.onclick=()=>setVar(+b.dataset.v));
+ if(s.sc==='dris')dris();if(!keep)scrollTo(0,0);cancelAnimationFrame(raf);if(s.sc)loop();$('#say').textContent='';$('#prev').disabled=!j;$('#next').disabled=j===T.length-1}
+function setVar(v){if(v===vr)return;vr=v;t0=performance.now();document.querySelectorAll('#vars button').forEach((b,i)=>b.classList.toggle('sel',i===v))}
+let dL=1;function dris(){const e=$('#eje'),g=$('#gir');const up=()=>{const E=+e.value,G=+g.value;let r=E+dL*G;while(r>180)r-=180;while(r<=0)r+=180;$('#ejev').textContent=E+'º';$('#girv').textContent=G+'º';
+ let m=G===0?'No gira: pido el mismo eje, <span class="res">'+E+'º</span>.':G>20?'<span class="res" style="color:var(--ko)">Más de 20º</span><br>No se compensa: otra lente o diseño.':'Eje a pedir: '+E+(dL>0?' + ':' − ')+G+' = <span class="res">'+r+'º</span>';
+ if(G>0)m+='<br><small>Si no lo corrigiera, quedaría sin corregir 1,25 × '+G+'/30 ≈ '+(1.25*G/30).toFixed(2).replace('.',',')+' dioptrías de cilindro (regla de Snyder).</small>';$('#res').innerHTML=m;drisG=G*dL};
+ e.oninput=g.oninput=up;document.querySelectorAll('#lado button').forEach(b=>b.onclick=()=>{dL=+b.dataset.l;document.querySelectorAll('#lado button').forEach(x=>x.classList.toggle('sel',x===b));up()});up()}
+let drisG=10;
+/* ---------- dibujo del ojo (a escala: K píxeles por milímetro) ---------- */
+const W=720,C=W/2,K=W/22,RC=5.85,RL=7.25,RP=2;
+const ez=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function hr(h){const a=h*Math.PI/6;return[Math.sin(a),-Math.cos(a)]}
+function eye(g,o){o=Object.assign({gx:0,gy:0,dx:0,dy:0,rot:0,lens:1,blink:0,wide:0,dim:0},o);
+ Q=[];g.fillStyle='#05090c';g.fillRect(0,0,W,W);g.save();g.beginPath();g.arc(C,C,C-6,0,7);g.clip();
+ g.fillStyle='#f3ece4';g.fillRect(0,0,W,W);
+ g.strokeStyle='#d9a09a';g.lineWidth=1.2;[[40,300,170,330],[60,430,180,400],[680,290,560,335],[670,440,555,395],[300,650,330,580]].forEach(v=>{g.beginPath();g.moveTo(v[0],v[1]);g.quadraticCurveTo((v[0]+v[2])/2,v[1]+14,v[2],v[3]);g.stroke()});
+ const ix=C+o.gx*K,iy=C+o.gy*K;
+ let gr=g.createRadialGradient(ix,iy,RP*K,ix,iy,RC*K);gr.addColorStop(0,'#3d2a17');gr.addColorStop(.6,'#7a5631');gr.addColorStop(1,'#4b3520');
+ g.fillStyle=gr;g.beginPath();g.arc(ix,iy,RC*K,0,7);g.fill();g.strokeStyle='#2c2118';g.lineWidth=3;g.stroke();
+ g.strokeStyle='#0003';g.lineWidth=1;for(let i=0;i<40;i++){const a=i*Math.PI/20;g.beginPath();g.moveTo(ix+Math.cos(a)*RP*K*1.1,iy+Math.sin(a)*RP*K*1.1);g.lineTo(ix+Math.cos(a)*RC*K*.95,iy+Math.sin(a)*RC*K*.95);g.stroke()}
+ g.fillStyle='#050505';g.beginPath();g.arc(ix,iy,RP*K,0,7);g.fill();
+ const lx=ix+o.dx*K,ly=iy+o.dy*K;o.lx=lx;o.ly=ly;o.ix=ix;o.iy=iy;
+ if(o.cornea)o.cornea(g,o);
+ if(o.lens){g.fillStyle='rgba(120,190,235,.10)';g.strokeStyle='rgba(40,130,200,.95)';g.lineWidth=3;g.beginPath();g.arc(lx,ly,RL*K,0,7);g.fill();g.stroke();
+  const r=o.rot*Math.PI/180,ux=-Math.sin(r),uy=Math.cos(r);g.strokeStyle='#0b3d6b';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(lx+ux*(RL-1.7)*K,ly+uy*(RL-1.7)*K);g.lineTo(lx+ux*(RL-.45)*K,ly+uy*(RL-.45)*K);g.stroke();g.lineCap='butt'}
+ if(o.over)o.over(g,o);
+ if(o.dim){g.fillStyle='rgba(0,0,0,'+o.dim+')';g.fillRect(0,0,W,W)}
+ if(o.light)o.light(g,o);
+ /* párpados */
+ const up0=-4.4-o.wide*2.6,lo0=7.6+o.wide*1.2+(o.lidUp||0),b=ez(o.blink),up=up0+(lo0-up0)*b;
+ const au=(1-up)/144,al=(lo0-1)/144;o.loY=C+lo0*K;
+ g.fillStyle='#e2b79b';g.beginPath();g.moveTo(0,0);g.lineTo(0,C+K);for(let x=-12;x<=12;x+=.5)g.lineTo(C+x*K,C+(up+au*x*x)*K);g.lineTo(W,C+K);g.lineTo(W,0);g.fill();
+ g.beginPath();g.moveTo(0,W);g.lineTo(0,C+K);for(let x=-12;x<=12;x+=.5)g.lineTo(C+x*K,C+(lo0-al*x*x)*K);g.lineTo(W,C+K);g.lineTo(W,W);g.fill();
+ g.strokeStyle='#3a2a22';g.lineWidth=2;for(let x=-9;x<=9;x+=.8){const y=C+(up+au*x*x)*K;g.beginPath();g.moveTo(C+x*K,y);g.lineTo(C+x*K+x*1.2,y-13);g.stroke()}
+ g.strokeStyle='#b98a70';g.lineWidth=3;g.beginPath();for(let x=-12;x<=12;x+=.5)g[x===-12?'moveTo':'lineTo'](C+x*K,C+(up+au*x*x)*K);g.stroke();g.beginPath();for(let x=-12;x<=12;x+=.5)g[x===-12?'moveTo':'lineTo'](C+x*K,C+(lo0-al*x*x)*K);g.stroke();
+ if(o.top)o.top(g,o);
+ g.restore();
+ /* escala */
+ g.fillStyle='#fff';g.fillRect(W-16-5*K,W-18,5*K,4);g.font='600 20px system-ui';g.textAlign='right';g.fillText('5 mm',W-16,W-26);g.textAlign='left';
+ if(o.hud)tag(g,C,W-70,o.hud,'#10202b');flush(g)}
+let Q=null;function tag(g,x,y,txt,col){if(Q){Q.push([x,y,txt,col]);return}g.font='700 26px system-ui';const w=g.measureText(txt).width+20;g.fillStyle=col||'#c66a00';g.beginPath();g.roundRect(x-w/2,y-20,w,38,8);g.fill();g.fillStyle='#fff';g.textAlign='center';g.fillText(txt,x,y+8);g.textAlign='left'}
+function flush(g){const q=Q;Q=null;q.forEach(a=>{g.font='700 26px system-ui';const w=g.measureText(a[2]).width+20;const x=Math.min(W-w/2-6,Math.max(w/2+6,a[0]));tag(g,x,a[1],a[2],a[3])})}
+function arrowTo(g,x,y,fx,fy,txt){g.strokeStyle='#ff8a00';g.fillStyle='#ff8a00';g.lineWidth=6;g.beginPath();g.moveTo(fx,fy);g.lineTo(x,y);g.stroke();const a=Math.atan2(y-fy,x-fx);g.beginPath();g.moveTo(x,y);g.lineTo(x-22*Math.cos(a-.45),y-22*Math.sin(a-.45));g.lineTo(x-22*Math.cos(a+.45),y-22*Math.sin(a+.45));g.fill();if(txt)tag(g,fx,fy,txt)}
+function finger(g,x,y,ang){g.save();g.translate(x,y);g.rotate(ang);g.fillStyle='#d9a887';g.strokeStyle='#a87858';g.lineWidth=3;g.beginPath();g.roundRect(-34,0,68,300,34);g.fill();g.stroke();g.fillStyle='#f0d2bd';g.beginPath();g.roundRect(-20,8,40,46,16);g.fill();g.restore()}
+function slab(g,cx,cy,wmm,horiz,alpha){g.save();g.translate(cx,cy);if(horiz)g.rotate(Math.PI/2);const w=wmm*K;const gr=g.createLinearGradient(-w/2,0,w/2,0);gr.addColorStop(0,'rgba(255,250,220,'+alpha+')');gr.addColorStop(1,'rgba(255,240,180,'+alpha*.75+')');g.fillStyle=gr;g.fillRect(-w/2,-4.2*K,w,8.4*K);g.strokeStyle='#fff8';g.lineWidth=2;g.strokeRect(-w/2,-4.2*K,w,8.4*K);g.restore()}
+const blinkAt=(t,per)=>{const p=t%per;return p<.18?p/.18:p<.36?1-(p-.18)/.18:0};
+const SC={
+ cuenco(g,t,v){g.fillStyle='#0c1a22';g.fillRect(0,0,W,W);finger(g,C,430,0);g.strokeStyle='#5db7ee';g.lineWidth=9;g.lineCap='round';g.beginPath();
+  if(v===0){g.arc(C,330,120,.12*Math.PI,.88*Math.PI);} else{g.moveTo(C-150,330);g.bezierCurveTo(C-110,400,C-70,445,C,448);g.bezierCurveTo(C+70,445,C+110,400,C+150,330);g.moveTo(C-150,330);g.lineTo(C-172,318);g.moveTo(C+150,330);g.lineTo(C+172,318)}
+  g.stroke();g.lineCap='butt';tag(g,C,150,v===0?'Cuenco: del derecho':'Plato: del revés',v===0?'#1b6e20':'#b3261e');
+  arrowTo(g,v===0?C+108:C+168,v===0?372:322,C+230,250,'borde')},
+ poner(g,t){const p=ez((t%5)/2.2);eye(g,{wide:1,lens:1,dx:0,dy:8*(1-p),top(g,o){finger(g,C-10,C-7.8*K-300,Math.PI);finger(g,C+60,C+9.4*K,-.15);if(p<1)finger(g,o.lx+70,o.ly+40,-.5)},hud:p<1?'Apoyo la lente sobre la córnea':'Suelto: primero abajo, luego arriba'})},
+ espera(g,t){const j=Math.sin(t*2.1)*.9,r=Math.sin(t*1.3)*14;eye(g,{dx:j*.6,dy:.5+Math.cos(t*1.7)*.7,rot:r,blink:blinkAt(t,2.2),hud:'Aún se mueve y gira: espero 30 min'})},
+ centrado(g,t,v){eye(g,v?{dx:-1.3,dy:1.2,top(g,o){const p=hr(1.5);arrowTo(g,o.ix+p[0]*RC*K,o.iy+p[1]*RC*K,C+150,C-250,'limbo al aire')}}:{top(g,o){g.strokeStyle='#ff8a00';g.lineWidth=3;g.setLineDash([8,8]);g.beginPath();g.moveTo(o.lx-RL*K,o.ly);g.lineTo(o.lx+RL*K,o.ly);g.moveTo(o.lx,o.ly-RL*K);g.lineTo(o.lx,o.ly+RL*K);g.stroke();g.setLineDash([]);tag(g,C,C+2.9*K,'centro de lente = centro de córnea')}})},
+ cobertura(g,t,v){const hs=[3,6,9,12],i=Math.floor(t/2.6)%4,h=hs[i],p=hr(h),dx=v?-1.3:0,dy=v?1.1:0;
+  eye(g,{dx,dy,dim:.45,wide:(h===12||h===6)?.75:0,light(g,o){const mid=(RC+RL)/2;slab(g,o.ix+p[0]*mid*K,o.iy+p[1]*mid*K,3,h===6||h===12,.5)},top(g,o){const ex=o.lx-o.ix,ey=o.ly-o.iy;const gap=((ex/K)*p[0]+(ey/K)*p[1])+RL-RC;const x1=o.ix+p[0]*RC*K,y1=o.iy+p[1]*RC*K,x2=x1+p[0]*gap*K,y2=y1+p[1]*gap*K;g.strokeStyle=gap>=1?'#35d04a':'#ff4a3d';g.lineWidth=7;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+   const names={3:'las 3 · nasal',6:'las 6',9:'las 9 · temporal',12:'las 12'};tag(g,C,60,'A '+names[h]+': '+(gap>0?gap.toFixed(1).replace('.',',')+' mm':'limbo al aire'),gap>=1?'#1b6e20':'#b3261e');tag(g,C,W-70,'haz = 3 mm (mi regla)','#8a6200')}})},
+ josephson(g,t,v){const ph=(t%6)/6,gz=ph<.33?[-3.2,0]:ph<.66?[3.2,0]:[0,-2.6],e=Math.sin(Math.PI*((ph*3)%1)),lag=v?.75:.2;
+  eye(g,{gx:gz[0]*e,gy:gz[1]*e,dx:-gz[0]*e*lag,dy:-gz[1]*e*lag+(v?.5:0),hud:ph<.33?'Mirada a mi izquierda':ph<.66?'Mirada a mi derecha':'Mirada arriba',top(g,o){if(v&&e>.6){const d=[-gz[0],-gz[1]],m=Math.hypot(d[0],d[1]);arrowTo(g,o.ix-d[0]/m*RC*K,o.iy-d[1]/m*RC*K,C,90,'descubre córnea')}}})},
+ movimiento(g,t,v){const per=2.6,p=t%per,m=[.5,0,2][v],dy=p<.3?0:-m*Math.exp(-(p-.3)*(v===2?1.6:3.2));
+  eye(g,{dy,dim:.4,blink:blinkAt(t,per),light(g,o){slab(g,o.ix,o.iy+(RC+RL)/2*K,3,true,.45)},top(g,o){const y0=o.iy+RL*K,y1=o.ly+RL*K;g.strokeStyle='#ff8a00';g.lineWidth=4;g.setLineDash([6,6]);g.beginPath();g.moveTo(C-90,y0);g.lineTo(C+90,y0);g.stroke();g.setLineDash([]);tag(g,C,70,['Sube ≈ 0,5 mm y vuelve','No se mueve: cerrada','≈ 2 mm, brusco: abierta'][v],v?'#b3261e':'#1b6e20');tag(g,C+190,y0-30,'a las 6')}})},
+ pushup(g,t,v){const p=t%4,push=p<1?ez(p):p<1.6?1:0,rel=p>=1.6?p-1.6:0;let dy=0;if(v===0)dy=p<1.6?-1.6*push:-1.6*Math.exp(-rel*2.2);if(v===2)dy=p<1.6?-3.2*push:-3.2*Math.exp(-rel*9)*Math.cos(rel*14);
+  eye(g,{dy,lidUp:-1.5*push,top(g,o){finger(g,C,C+(8.3-1.5*push)*K,0);tag(g,C,70,['Sube y vuelve suave','No se desplaza: cerrada','Salta brusco: muy abierta'][v],v?'#b3261e':'#1b6e20')}})},
+ borde(g,t,v){const h=Math.floor(t/3.5)%2?9:3,p=hr(h);eye(g,{dim:.55,light(g,o){const x=o.lx+p[0]*RL*K,y=o.ly;g.fillStyle='#fffbe0';g.fillRect(x-4,y-4*K,8,8*K)},top(g,o){tag(g,C,60,'Sección óptica a las '+h+(h===3?' · nasal':' · temporal'),'#8a6200');
+   const bx=190,by=W-300,bw=340,bh=180;g.fillStyle='#0c1a22';g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.roundRect(bx,by,bw,bh,12);g.fill();g.stroke();
+   g.strokeStyle='#f1d9cf';g.lineWidth=14;g.beginPath();g.moveTo(bx+20,by+120);if(v){g.lineTo(bx+150,by+118);g.quadraticCurveTo(bx+175,by+140,bx+200,by+120)}else g.lineTo(bx+200,by+119);g.lineTo(bx+bw-20,by+124);g.stroke();
+   g.strokeStyle='#5db7ee';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(bx+bw-20,by+60);g.quadraticCurveTo(bx+250,by+92,bx+176,by+(v?120:106));g.stroke();g.lineCap='butt';g.font='600 20px system-ui';g.fillStyle='#fff';g.fillText(v?'el borde se hunde: indentación':'borde tangencial a la conjuntiva',bx+16,by+30);g.fillStyle='#f1d9cf';g.fillText('conjuntiva',bx+16,by+162);g.fillStyle='#5db7ee';g.fillText('lente',bx+bw-80,by+50)}})},
+ marca(g,t,v){eye(g,v?{dx:-1.5,dim:.35,top(g,o){g.strokeStyle='#ff4a3d';g.lineWidth=3;g.setLineDash([8,8]);g.beginPath();g.moveTo(o.ix,o.iy);g.lineTo(o.lx,o.ly+(RL-1)*K);g.stroke();g.strokeStyle='#35d04a';g.beginPath();g.moveTo(o.lx,o.ly);g.lineTo(o.lx,o.ly+(RL-1)*K);g.stroke();g.setLineDash([]);tag(g,C+150,C+2.5*K,'desde la pupila parece girada','#b3261e');tag(g,C-150,C-3.2*K,'desde el centro de la lente: 0º','#1b6e20')}}:{dim:.35,light(g,o){g.fillStyle='rgba(255,250,220,.75)';g.fillRect(o.lx-7,o.ly+3.5*K,14,3.9*K)},top(g,o){arrowTo(g,o.lx+14,o.ly+(RL-1)*K,C+230,C+3.2*K,'marca a las 6')}})},
+ giro(g,t,v,fix){const rot=fix!==undefined?fix:[0,10,-20][v],p=ez((t%5)/2.2),a=rot*p;eye(g,{rot,dim:.4,light(g,o){g.save();g.translate(o.lx,o.ly);g.rotate(a*Math.PI/180);g.fillStyle='rgba(255,250,215,.85)';g.fillRect(-5,-RL*K,10,2*RL*K);g.restore()},top(g,o){g.fillStyle='#ff8a00';g.beginPath();g.arc(o.lx,o.ly,8,0,7);g.fill();tag(g,C,60,p<1?'Giro la hendidura…':rot===0?'0º · sin giro':Math.abs(rot)+'º a mi '+(rot>0?'izquierda (horario)':'derecha (antihorario)'),'#8a6200');tag(g,C,C-1.2*K,'centro de la lente')}})},
+ estable(g,t,v){const k=Math.floor(t/2.2),rot=v?[10,-6,18,2,-12][k%5]:10;eye(g,{rot,blink:blinkAt(t,2.2),dim:.3,light(g,o){g.save();g.translate(o.lx,o.ly);g.rotate(10*Math.PI/180);g.fillStyle='rgba(255,250,215,.7)';g.fillRect(-5,-RL*K,10,2*RL*K);g.restore()},top(g){tag(g,C,60,v?'Cada parpadeo, un giro distinto':'Vuelve siempre a 10º',v?'#b3261e':'#1b6e20')}})},
+ recupera(g,t,v){const p=t%7;let rot=p<1.5?35*ez(p/1.5):35;if(p>=1.5){const n=Math.floor((p-1.5)/1.3);rot=v===0?35*Math.pow(.25,n):v===1?35:35+n*18}eye(g,{rot,blink:p>1.5?blinkAt(p-1.5,1.3):0,lidUp:p<1.5?-.8:0,top(g){if(p<1.5)finger(g,C+Math.cos(p*4)*40,C+7.4*K+Math.sin(p*4)*18,0);tag(g,C,60,p<1.5?'Movimiento redondo: saco la marca':['Vuelve a su sitio','Se queda: cerrada','Sigue girando: abierta'][v],p<1.5?'#8a6200':v?'#b3261e':'#1b6e20')}})},
+ especular(g,t,v){const p=t%6,dry=v?ez((p-1.5)/3):0;eye(g,{dim:.5,blink:p<.36?blinkAt(p,6):0,light(g,o){const x=o.ix+1.9*K,y=o.iy-.4*K;g.fillStyle='rgba(255,255,245,.95)';g.beginPath();g.ellipse(x,y,1.1*K,2.6*K,0,0,7);g.fill();slab(g,o.ix-1.2*K,o.iy,2,false,.22);if(dry>0){g.fillStyle='rgba(40,40,40,'+dry*.85+')';[[-.3,-1.4,.22],[.35,-.2,.3],[-.2,.9,.26],[.3,1.7,.18],[0,.3,.16]].forEach(d=>{g.beginPath();g.arc(x+d[0]*K,y+d[1]*K,d[2]*K,0,7);g.fill()})}},top(g,o){arrowTo(g,o.ix+2.6*K,o.iy-2.2*K,C+230,90,'reflejo');tag(g,C,W-70,v?(dry>.3?'Sin parpadear: puntos secos':'Recién parpadeado'):'Reflejo liso y brillante',v&&dry>.3?'#b3261e':'#1b6e20')}})},
+ av(g,t,v){g.fillStyle='#fff';g.fillRect(0,0,W,W);const bl=blinkAt(t,2.4),blur=v?(1-bl)*7:0;g.filter='blur('+blur+'px)';g.fillStyle='#111';g.textAlign='center';[['E F P',120,150],['T O Z',90,290],['L P E D',66,400],['P E C F D',46,490],['E D F C Z P',32,560]].forEach(l=>{g.font='700 '+l[1]+'px monospace';g.fillText(l[0],C,l[2])});g.filter='none';g.textAlign='left';tag(g,C,650,v?'La nitidez cambia con cada parpadeo':'Nítido y estable',v?'#b3261e':'#1b6e20')},
+ dris(g,t){SC.giro(g,t,0,drisG)},
+ retirar(g,t){const p=ez((t%5)/2.4);eye(g,{gy:-2.6,dy:2.6+3.5*p,wide:.5,top(g,o){finger(g,C+40,C+9*K,-.12);tag(g,C,60,'Mira arriba; deslizo la lente hacia abajo','#8a6200');tag(g,C,W-70,'Sin fluoresceína hasta que esté fuera','#b3261e')}})}
+};
+function loop(){const s=T[cur];if(!s||!s.sc)return;const cv=$('#cv');if(!cv)return;const g=cv.getContext('2d');const t=frozen!==null?frozen:(performance.now()-t0)/1000;g.setTransform(1,0,0,1,0,0);SC[s.sc](g,t,vr);if(frozen===null)raf=requestAnimationFrame(loop)}
+/* ---------- voz ---------- */
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang));return vs.find(v=>/es[-_]ES/i.test(v.lang))||vs[0]||null}
+function say(txt){$('#say').textContent=txt;return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;clearTimeout(to);res()}};const rate=+$('#rate').value;const to=setTimeout(fin,(txt.length*78)/rate+2500);
+ try{if(!('speechSynthesis'in window))return;const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';const v=pickVoice();if(v)u.voice=v;u.rate=rate;u.onend=fin;u.onerror=()=>{};speechSynthesis.speak(u)}catch(e){}})}
+function stop(){tok++;playing=false;try{speechSynthesis.cancel()}catch(e){}$('#play').textContent='▶ Escuchar';$('#say').textContent=''}
+async function run(){stop();const my=++tok;playing=true;$('#play').textContent='⏸ Pausa';
+ for(let j=cur;j<T.length;j++){if(j!==cur)show(j);for(const u of T[j].voz){if(my!==tok)return;if(T[j].vars)setVar(u[0]);await say(u[1]);if(my!==tok)return}await new Promise(r=>setTimeout(r,700));if(my!==tok)return}
+ stop()}
+$('#play').onclick=()=>playing?stop():run();
+$('#prev').onclick=()=>{const p=playing;stop();if(cur>0)show(cur-1);if(p)run()};
+$('#next').onclick=()=>{const p=playing;stop();if(cur<T.length-1)show(cur+1);if(p)run()};
+$('#back').onclick=home;
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+home();
+const q=new URLSearchParams(location.hash.slice(1));if(q.has('s')){frozen=q.has('t')?+q.get('t'):null;show(+q.get('s'));if(q.has('v')){vr=+q.get('v');document.querySelectorAll('#vars button').forEach((b,i)=>b.classList.toggle('sel',i===vr))}loop()}
+</script></body></html>
